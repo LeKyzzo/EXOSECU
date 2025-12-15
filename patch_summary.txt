@@ -1,0 +1,17 @@
+
+
+PATCHS (niveau LOW) :
+
+1. XSS Reflected (`vulnerabilities/xss_r/source/low.php`)
+   - CSP + `X-Content-Type-Options` seulement.
+   - `filter_input` + `trim` puis rendu via `htmlspecialchars`.
+
+2. XSS Stored (`vulnerabilities/xss_s/source/low.php`)
+   - Même CSP, validation obligatoire, tronquage.
+   - Encodage avant stockage et requête préparée `mysqli`.
+
+3. SQL Injection (`vulnerabilities/sqli/source/low.php`)
+   - `ctype_digit` sur l'ID, cast en int.
+   - Requêtes préparées MySQL/SQLite, sortie encodée et messages d'état simples.
+
+Base LOW verrouillée via CSP, validation serveur et requêtes paramétrées.
